@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "钉钉遥控台",
+    "description": "用钉钉 Stream 机器人从手机给本机 DSH agent 下指令（默认只读），支持白名单、权限预设、工作区切换、审计与自动化推送。",
+    "detail": "docs/DETAIL.md"
+  }
+}

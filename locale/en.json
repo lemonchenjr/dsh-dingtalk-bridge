@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DingTalk Remote Console",
+    "description": "Send commands from DingTalk on your phone to the local DSH agent (read-only by default), with allowlist, permission presets, workspace switching, audit log and automation push.",
+    "detail": "docs/DETAIL.md"
+  }
+}

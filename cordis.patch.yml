@@ -1,0 +1,22 @@
+# dsh-dingtalk-bridge bundle layer。
+#
+# 这个文件是 bundle 自带的默认层；你的真实凭据请不要写在这里，
+# 放到 $DSH_HOME/.env（DINGTALK_CLIENT_ID / DINGTALK_CLIENT_SECRET）
+# 或在本 profile 的 cordis.patch.yml 里按 id 覆盖 config。
+- insert:
+    - id: dingtalk-bridge
+      name: 'dsh-dingtalk-bridge'
+      config:
+        clientId: ''
+        clientSecret: ''
+        allowedSenderIds: ''
+        allowedCommandPrefixes: ''
+        blockedKeywords: ''
+        workspacePath: ''
+        agentPreset: 'standard'
+        permissionPreset: ''
+        permissionPresetBySender: ''
+        ackText: '已收到，正在本地处理…'
+        maxReplyChars: 1500
+        replyTimeoutSec: 300
+        debug: false
