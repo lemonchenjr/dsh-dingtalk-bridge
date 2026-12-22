@@ -32,7 +32,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/lemonchenjr/dsh-dingtalk-bridge.git",
-            "commit": "__COMMIT__"
+            "commit": "cc57a688375a1bb11e4686e0d39ab3b3a6e5186b"
           },
           "engines": {
             "dsh": "^0.3.0-rc.4"
