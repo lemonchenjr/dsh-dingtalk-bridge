@@ -1,7 +1,7 @@
 # 钉钉遥控台 · DingTalk Remote Console
 
 > 包名 / 插件 id：`dsh-dingtalk-bridge`（保持不变，兼容旧安装）
-> 版本：**0.1.3** · 适配 **DeepSeek Harness 0.3.0-rc.4**（原 0.1.2 标称 0.2.2-rc.3）
+> 版本：**0.1.4** · 适配 **DeepSeek Harness 0.4.0-rc.1**
 
 用钉钉「Stream 模式」机器人，从手机给本机 DSH agent 下指令，结果回传到钉钉。**不需要公网 IP**（Stream 是 WebSocket 长连接，本机出网即可）。
 
@@ -35,7 +35,7 @@
 ## 从 GitHub 安装
 
 ```bash
-dsh plugin --profile desktop add github:lemonchenjr/dsh-dingtalk-bridge#v0.1.3
+dsh plugin --profile desktop add github:lemonchenjr/dsh-dingtalk-bridge#v0.1.4
 ```
 
 或者启用实验性的「Custom plugin indexes」后，在 Discover → Add index source 添加：

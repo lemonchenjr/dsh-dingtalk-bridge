@@ -1,5 +1,21 @@
 # CHANGELOG — 钉钉遥控台 / DingTalk Remote Console (dsh-dingtalk-bridge)
 
+## 0.1.4 — 2026-12-29
+
+适配 DeepSeek Harness 0.4.0-rc.1。
+
+### 修复
+
+- `engines.dsh` 从 `^0.3.0-rc.4` 改为 `^0.4.0-rc.1`（旧范围会拒绝 0.4.0-rc.1）
+- DSH 0.4 的工作区存储升到 v3，`Workspace.path` 被移除：`/ws` 的工作区列表与切换改用 `workspaceRegistry.environments.mainDirectory(workspace.defaultEnvironmentId)` 读取默认环境主目录（保留旧 `workspace.path` 回退）
+- 已按 DSH 0.3.0-rc.4 → 0.4.0-rc.1 升级指南复核：`sessionController.create`（cwd / agentPreset）、`prompt`（mode=queue）、`resolveAgent`、`rename`，`sessions.get`、`agents.get`、`permissionPresets.set/current/catalog`、`session/event`、`agent/status`、`webServer.register` 仍可用
+
+### 验证
+
+- DSH 0.4.0-rc.1：从工作区目录重新安装并启用成功（`application: applied`，version 0.1.4）
+- `/dingtalk/api/ui-status` 与 `/dingtalk/api/diag` 均返回 200，权限预设选项与诊断数据可正常读取
+- 当前连接状态为 `connected: false`（`lastError: fetch failed`），属于网络/钉钉连接层面，插件加载本身正常
+
 ## 0.1.3 — 2026-12-23
 
 适配 DeepSeek Harness 0.3.0-rc.4；展示名改为「钉钉遥控台 / DingTalk Remote Console」（包名、行 id、配置命名空间不变）。
