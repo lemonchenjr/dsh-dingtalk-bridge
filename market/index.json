@@ -16,8 +16,8 @@
         "en": "DingTalk Remote Console"
       },
       "description": {
-        "zh": "钉钉遥控台：在手机钉钉里给本机 DSH agent 下指令，结果回传钉钉。支持白名单、权限预设、工作区切换、去重、审计与自动化推送；本机无需公网 IP。",
-        "en": "DingTalk Remote Console for DeepSeek Harness: send commands from DingTalk on your phone to the local DSH agent. Allowlist, permission presets, workspace switching, dedupe, audit and automation push; no public IP needed."
+        "zh": "钉钉遥控台：在手机钉钉里给本机 DSH agent 下指令，结果回传钉钉。支持白名单、权限预设、工作区切换、去重、审计与自动化推送、文件回传；本机无需公网 IP。",
+        "en": "DingTalk Remote Console for DeepSeek Harness: send commands from DingTalk on your phone to the local DSH agent. Allowlist, permission presets, workspace switching, dedupe, audit and automation push and file delivery; no public IP needed."
       },
       "icon": "icons/dingtalk.svg",
       "author": "lemonchenjr",
@@ -26,6 +26,18 @@
         "url": "https://github.com/lemonchenjr/dsh-dingtalk-bridge"
       },
       "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1798798772,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lemonchenjr/dsh-dingtalk-bridge.git",
+            "commit": "30391849a9903f8f120f49da102cf6561fe4f0fa"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.2"
+          }
+        },
         {
           "version": "0.1.4",
           "publishTimestamp": 1798550242,
