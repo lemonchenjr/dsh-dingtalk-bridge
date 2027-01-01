@@ -1,6 +1,6 @@
 {
     "name":  "dsh-dingtalk-bridge",
-    "version":  "0.1.4",
+    "version":  "0.2.0",
     "private":  true,
     "description":  "DingTalk Remote Console (钉钉遥控台): DingTalk Stream bot bridge that sends commands from your phone to the local DSH agent (read-only by default).",
     "type":  "module",
@@ -49,6 +49,6 @@
                  "url":  "https://github.com/lemonchenjr/dsh-dingtalk-bridge/issues"
              },
     "engines":  {
-                    "dsh":  "^0.4.0-rc.1"
+                    "dsh":  "^0.4.0-rc.2"
                 }
 }

@@ -44,6 +44,7 @@ window.__ModuleLoader__.load({
       pushPrefix: '自动化推送前缀（pushPrefix）',
       pushMaxChars: '单条推送最大字符数（pushMaxChars）',
       debugLabel: '调试日志（debug）',
+      sendFilesLabel: '把 present 交付文件回传钉钉（≤20MB）',
       allowedPrefixes: '允许的指令前缀（逗号分隔，留空 = 不限制）',
       blockedKeywords: '禁止关键词（逗号分隔，留空 = 不限制）',
       save: '保存',
@@ -86,6 +87,7 @@ window.__ModuleLoader__.load({
       pushPrefix: 'Automation push prefix (pushPrefix)',
       pushMaxChars: 'Max push characters (pushMaxChars)',
       debugLabel: 'Debug logging (debug)',
+      sendFilesLabel: 'Send files declared with present back to DingTalk (≤20MB)',
       allowedPrefixes: 'Allowed command prefixes (comma separated, empty = no restriction)',
       blockedKeywords: 'Blocked keywords (comma separated, empty = no restriction)',
       save: 'Save',
@@ -136,6 +138,7 @@ window.__ModuleLoader__.load({
         pushPrefix: typeof values.pushPrefix === 'string' ? values.pushPrefix : '',
         pushMaxChars: values.pushMaxChars !== undefined ? String(values.pushMaxChars) : '2000',
         debug: values.debug === true,
+        sendFiles: values.sendFiles !== false,
         allowedCommandPrefixes: typeof values.allowedCommandPrefixes === 'string' ? values.allowedCommandPrefixes : '',
         blockedKeywords: typeof values.blockedKeywords === 'string' ? values.blockedKeywords : '',
         permissionPresetBySender: typeof values.permissionPresetBySender === 'string' ? values.permissionPresetBySender : '',
@@ -204,6 +207,7 @@ window.__ModuleLoader__.load({
         const pushMaxChars = Number(draft.pushMaxChars)
         if (Number.isFinite(pushMaxChars) && pushMaxChars >= 100) ops.push({ op: 'set', path: ['pushMaxChars'], value: Math.round(pushMaxChars) })
         ops.push({ op: 'set', path: ['debug'], value: draft.debug === true })
+        ops.push({ op: 'set', path: ['sendFiles'], value: draft.sendFiles !== false })
         ops.push({ op: 'set', path: ['allowedCommandPrefixes'], value: draft.allowedCommandPrefixes })
         ops.push({ op: 'set', path: ['blockedKeywords'], value: draft.blockedKeywords })
         ops.push({ op: 'set', path: ['permissionPresetBySender'], value: draft.permissionPresetBySender })
@@ -265,6 +269,10 @@ window.__ModuleLoader__.load({
         h('label', { style: { display: 'flex', alignItems: 'center', gap: '6px', marginTop: '12px', fontSize: '12px', opacity: 0.9 } },
           h('input', { type: 'checkbox', checked: draft.debug === true, disabled: !writable, onChange: (e) => { setDraft((prev) => ({ ...prev, debug: e.target.checked })); setPhase('idle') } }),
           t('debugLabel')
+        ),
+        h('label', { style: { display: 'flex', alignItems: 'center', gap: '6px', marginTop: '12px', fontSize: '12px', opacity: 0.9 } },
+          h('input', { type: 'checkbox', checked: draft.sendFiles !== false, disabled: !writable, onChange: (e) => { setDraft((prev) => ({ ...prev, sendFiles: e.target.checked })); setPhase('idle') } }),
+          t('sendFilesLabel')
         ),
         h('div', { style: { fontSize: '11px', opacity: 0.7, marginTop: '8px' } }, t('emptyHint')),
         audit.length > 0 ? h('div', { style: { marginTop: '12px', padding: '8px 10px', borderRadius: '6px', border: '1px solid rgba(128,128,128,0.25)', fontSize: '12px', lineHeight: '1.5' } },

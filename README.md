@@ -1,7 +1,7 @@
 # 钉钉遥控台 · DingTalk Remote Console
 
 > 包名 / 插件 id：`dsh-dingtalk-bridge`（保持不变，兼容旧安装）
-> 版本：**0.1.4** · 适配 **DeepSeek Harness 0.4.0-rc.1**
+> 版本：**0.2.0** · 适配 **DeepSeek Harness 0.4.0-rc.2**
 
 用钉钉「Stream 模式」机器人，从手机给本机 DSH agent 下指令，结果回传到钉钉。**不需要公网 IP**（Stream 是 WebSocket 长连接，本机出网即可）。
 
@@ -28,6 +28,7 @@
 - 🧾 审计：`$DSH_HOME/dsh-dingtalk-bridge.log`（JSON Lines）；配置表单底部「最近活动」；接口 `/dingtalk/api/audit`
 - 🔁 钉钉消息按 msgId 去重（30 分钟）
 - 📤 自动化（Schedule）任务结果推送到钉钉群机器人
+- 📎 文件回传：DSH 用 `present` 声明的交付文件会自动上传并作为钉钉文件消息发回当前会话
 - ✂️ 长回答超过 `maxReplyChars` 自动分条发送（`（i/N）` 前缀，最多 10 条）
 - 🩺 配置表单显示连接状态（已连接 / 未连接 + lastError）与上次收/回时间
 - ⚡ 快捷指令：`/help`、`/status`、`/id`、`/new`、`/ws`
@@ -35,7 +36,7 @@
 ## 从 GitHub 安装
 
 ```bash
-dsh plugin --profile desktop add github:lemonchenjr/dsh-dingtalk-bridge#v0.1.4
+dsh plugin --profile desktop add github:lemonchenjr/dsh-dingtalk-bridge#v0.2.0
 ```
 
 或者启用实验性的「Custom plugin indexes」后，在 Discover → Add index source 添加：
@@ -82,6 +83,7 @@ https://cdn.jsdelivr.net/gh/lemonchenjr/dsh-dingtalk-bridge@main/market/index.js
 | `pushWebhook` / `pushSecret` | 钉钉群自定义机器人 webhook / 加签密钥（用于自动化任务推送，可选） |
 | `pushPrefix` | 自动化推送前缀（默认「【自动化任务】」） |
 | `pushMaxChars` | 单条推送最大字符数（默认 2000） |
+| `sendFiles` | 是否把 DSH `present` 声明的交付文件发回当前钉钉会话（默认 `true`；单文件 ≤20MB） |
 | `debug` | 调试日志 |
 
 - 配置优先级：**插件配置（表单） > 环境变量 / `$DSH_HOME/.env`**
@@ -100,6 +102,15 @@ https://cdn.jsdelivr.net/gh/lemonchenjr/dsh-dingtalk-bridge@main/market/index.js
 - 「跑一下测试并总结失败原因」
 
 流程：先回一条 `ackText` → 在该钉钉会话对应的 DSH 会话执行 → 完成后把最终文本回答回传钉钉。
+
+### 文件回传（`present`）
+
+在钉钉里可以让 agent 生成文件并回传，例如「生成测试报告并把文件发给我」。agent 生成文件后需调用 DSH 的 `present` 工具声明交付文件；插件监听 `deliverables/presented` 事件，在回合完成后先回文本，再把文件通过钉钉官方的「上传媒体文件」和机器人文件消息接口发回**当前钉钉群聊或单聊**。
+
+- 单文件上限 **20MB**，支持 `doc`、`docx`、`xls`、`xlsx`、`ppt`、`pptx`、`zip`、`pdf`、`rar`；其他格式或超大文件请先压缩为 zip。
+- 钉钉企业内部应用需具备「企业内机器人发消息」权限（`qyapi_robot_sendmsg`）和调用企业 API 的基础权限（`qyapi_base`）；普通自定义群机器人 Webhook 不支持发文件。
+- 文件上传/发送失败时，插件会回一条文本说明失败原因；原文本回答仍会正常回传。
+- 默认开启，可在插件配置中设 `sendFiles: false` 关闭。
 
 ### 快捷指令（本地回复，不发给 agent）
 

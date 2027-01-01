@@ -1,5 +1,22 @@
 # CHANGELOG — 钉钉遥控台 / DingTalk Remote Console (dsh-dingtalk-bridge)
 
+## 0.2.0 — 2027-01-01
+
+### 新增
+
+- 支持把 DSH 的 `present` 交付文件发回钉钉当前会话：
+  - 监听 `deliverables/presented` 会话事件，收集 `files[].path`，在回合成功后通过钉钉 OpenAPI 发文件消息
+  - 用 `gettoken` + `media/upload`（`type=file`）上传媒体，取得 `media_id`；文本仍走原来的 `sessionWebhook`
+  - 群聊走 `/v1.0/robot/groupMessages/send`，单聊走 `/v1.0/robot/oToMessages/batchSend`，`msgKey: sampleFile`
+  - 单文件 ≤20MB，支持 `doc/docx/xls/xlsx/ppt/pptx/zip/pdf/rar`；不支持的格式、超大文件或上传/发送失败会回一条失败提示文本
+  - 新增 `sendFiles` 配置（默认 `true`）；给模型的钉钉提示中加入“用 `present` 声明要回传的文件”
+- 适配 DSH 0.4.0-rc.2：`engines.dsh` 改为 `^0.4.0-rc.2`；rc.2 的升级指南仅涉及 POSIX 新文本文件的权限，本插件未使用 `ctx.fs.writeText` / `apply_patch`
+
+### 验证
+
+- 模拟钉钉接口的集成测试通过群聊、单聊两条路径：token 获取、媒体上传、`sampleFile` 参数、文本回传、审计记录均正常；不支持的 `.txt` 文件会回退为失败提示文本
+- `node --check lib/index.js`、`node --check client.js` 通过
+
 ## 0.1.4 — 2026-12-29
 
 适配 DeepSeek Harness 0.4.0-rc.1。

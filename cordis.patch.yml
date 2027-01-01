@@ -19,4 +19,5 @@
         ackText: '已收到，正在本地处理…'
         maxReplyChars: 1500
         replyTimeoutSec: 300
+        sendFiles: true
         debug: false
